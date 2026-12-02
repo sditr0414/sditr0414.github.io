@@ -1931,3 +1931,5 @@ html body figure > figcaption { text-align: center !important; }
   .robot-study #opencv-8 .study-pair{max-width:900px;margin-inline:auto}
   .robot-study #opencv-4 .pv-pose .inline-demo video{max-height:380px}
 }
+/* 낮은 노트북 화면: 카드를 조금 줄여 한 섹션이 한 쪽에 들어가게 함 (값은 slide-pages.js가 정함) */
+@media (min-width:1001px){.sheet section.ds{zoom:var(--page-zoom,1)}}

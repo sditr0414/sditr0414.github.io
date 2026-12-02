@@ -8,7 +8,24 @@ function createSlidePages(sheet) {
     return clone;
   };
   const shell = node => { const copy = node.cloneNode(false); copy.removeAttribute('id'); return copy; };
-  const height = el => el.getBoundingClientRect().height;
+  let measure = 1;
+  const height = el => el.getBoundingClientRect().height * measure;
+  // Low laptop screens: show the cards slightly smaller, so a section laid out for a 900px-high window still fits one page.
+  function fitZoom(limit, bar) {
+    const design = 900 - bar - 32;
+    const fit = sheet.clientWidth >= 1001 && limit < design ? Math.max(.8, limit / design) : 1;
+    sheet.style.setProperty('--page-zoom', fit.toFixed(3));
+    measure = 1;
+    if (fit < 1) {
+      // Browsers disagree on whether a zoomed box reports its on-screen size: check once and correct for it.
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;height:100px;width:10px;zoom:.5';
+      sheet.append(probe);
+      if (probe.getBoundingClientRect().height > 75) measure = fit;
+      probe.remove();
+    }
+    return fit;
+  }
   function remember(art) {
     return [...art.querySelectorAll('section.ds[id]')].map(sec => {
       const body = sec.querySelector('.ds-body');
@@ -77,17 +94,19 @@ function createSlidePages(sheet) {
     const focused = sheet.contains(document.activeElement) ? document.activeElement : null;
     const refocus = () => { if (focused && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true }); };
     // Short landscape phone screens: keep every slide whole and let it scroll naturally instead of cutting it into tiny parts.
-    if (sheet.clientHeight < 470) { state.originals.forEach(restore); refocus(); sheet.dispatchEvent(new CustomEvent('detailpageschange', { detail: { article: art } })); return; }
+    if (sheet.clientHeight < 470) { sheet.style.removeProperty('--page-zoom'); measure = 1; state.originals.forEach(restore); refocus(); sheet.dispatchEvent(new CustomEvent('detailpageschange', { detail: { article: art } })); return; }
     const bar = sheet.querySelector('.sheet-bar').offsetHeight;
     const limit = Math.max(180, sheet.clientHeight - bar - 32);
+    const fit = fitZoom(limit, bar);
     for (const r of state.originals) {
       restore(r);
       const { sec, body } = r;
       if (height(sec) <= limit + 1) continue;
       sec.classList.add('page-media-fit');
       const headerHeight = sec.querySelector('.ds-head') ? height(sec.querySelector('.ds-head')) : 0;
-      sec.style.setProperty('--page-media-max', Math.max(72, Math.min(440, limit - headerHeight - 130)) + 'px');
-      sec.style.setProperty('--page-video-max', Math.max(72, limit - headerHeight - 90) + 'px');
+      const room = (limit - headerHeight) / fit;
+      sec.style.setProperty('--page-media-max', Math.max(72, Math.min(440, room - 130)) + 'px');
+      sec.style.setProperty('--page-video-max', Math.max(72, room - 90) + 'px');
       if (height(sec) <= limit + 1) continue;
       sec.classList.add('page-fragment');
       if (height(sec) <= limit + 1) continue;
@@ -133,6 +152,7 @@ function createSlidePages(sheet) {
     const art = event.target.closest('.dv');
     if (!art || art.hidden) return;
     const limit = sheet.clientHeight - sheet.querySelector('.sheet-bar').offsetHeight - 32;
+    if (sheet.clientHeight < 470) return;
     if (![...art.querySelectorAll('.ds')].some(sec => height(sec) > limit + 2)) return;
     cancelAnimationFrame(refresh);
     refresh = requestAnimationFrame(() => { refresh = 0; prepare(art, true); });
