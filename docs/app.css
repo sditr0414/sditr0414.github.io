@@ -1895,3 +1895,33 @@ html body figure > figcaption { text-align: center !important; }
 /* narrow screens: long spec values wrap inside their cell; under 360px the robot-arm spec list is one column */
 @media (max-width: 900px) { .robot-study .spec-unit { white-space: normal; } }
 @media (max-width: 359px) { html body .robot-study .overview dl.specs { grid-template-columns: 1fr; } html body .robot-study .overview dl.specs > div { grid-column: auto; border-left: 0; } }
+
+/* ── 제어 설계 반영 (2026-12) ── */
+/* 추가한 그림: 기존 svg-fig 틀을 그대로 쓰고 폭만 조정 */
+.ds-body .split.pv-split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+.ds-body .split.pv-split + .split,.ds-body .split.pv-split + .specs,.ds-body .split.pv-split + .case-grid{margin-top:24px}
+.ds-body .svg-fig.pv-fig svg{max-width:none;width:100%;height:auto;font-family:inherit}
+.ds-body .svg-fig.pv-fig .svg-box{padding:14px 12px 10px}
+.ds-body .split.pv-split.pv-even{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.ds-body .split.pv-adopt,.ds-body .split.pv-pose{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:36px}
+.ds-body .split.pv-adopt{margin-top:24px}
+.ds-body .split.pv-adopt figure,.ds-body .split.pv-pose figure{margin:0}
+.ds-body .split.pv-adopt + .case-grid{margin-top:24px}
+.ds-body .split.pv-pose + .flow{margin-top:24px}
+/* 메인: 직무 문구를 뺀 자리를 이름과 소개 문장의 크기로 채움 */
+.ds-body .case-grid.pv-big h4{font-size:20px}.ds-body .case-grid.pv-big p{font-size:17px}
+.ds-body .specs.pv-c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pv-sim .study-pair figure img{width:100%;height:270px;object-fit:contain;background:var(--box);border:1px solid var(--box-line)}
+.robot-study #opencv-12 .log-evidence{grid-template-columns:minmax(0,1.55fr) 62px minmax(0,1fr);align-items:center}
+.robot-study #opencv-12 .log-evidence + .case-grid{margin-top:24px}
+@media (max-width:1000px){.ds-body .specs.pv-c5{grid-template-columns:1fr 1fr}.robot-study #opencv-12 .log-evidence{grid-template-columns:1fr}}
+.ds-body strong.pv-key{color:var(--navy);font-weight:700}
+.hero .h-tag{color:#dde6ef;font-weight:500}
+.hero .h-tag strong{color:#fff;font-weight:700}
+@media (min-width:901px){.hero h1{font-size:72px;margin:0 0 52px}.hero .h-tag{font-size:30px;line-height:1.55}.hero .h-links{margin-top:36px;font-size:17px}}
+@media (max-width:680px){.hero h1{font-size:34px}.hero .h-tag{font-size:18px;margin-top:20px}.hero .h-links{margin-top:20px}}
+@media (max-width:1000px){.ds-body .split.pv-split{grid-template-columns:1fr}.ds-body .split.pv-adopt,.ds-body .split.pv-pose{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .ds-body .svg-fig.pv-fig .svg-box{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 8px}
+  .ds-body .svg-fig.pv-fig svg{min-width:600px}
+}
