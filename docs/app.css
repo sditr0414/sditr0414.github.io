@@ -1920,7 +1920,7 @@ html body figure > figcaption { text-align: center !important; }
 .hero .h-tag strong{color:#fff;font-weight:700}
 @media (min-width:901px){.hero h1{font-size:72px;margin:0 0 52px}.hero .h-tag{font-size:30px;line-height:1.55}.hero .h-links{margin-top:36px;font-size:17px}}
 @media (max-width:680px){.hero h1{font-size:34px}.hero .h-tag{font-size:18px;margin-top:20px}.hero .h-links{margin-top:20px}}
-@media (max-width:1000px){.ds-body .split.pv-split{grid-template-columns:1fr}.ds-body .split.pv-adopt,.ds-body .split.pv-pose{grid-template-columns:1fr}}
+@media (max-width:1000px){.ds-body .split.pv-split,.ds-body .split.pv-split.pv-even{grid-template-columns:1fr}.ds-body .split.pv-adopt,.ds-body .split.pv-pose{grid-template-columns:1fr}}
 @media (max-width:700px){
   .ds-body .svg-fig.pv-fig .svg-box{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 8px}
   .ds-body .svg-fig.pv-fig svg{min-width:600px}
