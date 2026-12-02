@@ -4,8 +4,6 @@
 
 <p>
   <a href="https://sditr0414.github.io/"><b>포트폴리오 사이트 열기 →</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://sditr0414.github.io/portfolio-submission/">제출용 슬라이드·PDF</a>
 </p>
 
 시연 영상, 진행 과정, 검증 결과는 사이트에서 프로젝트별로 볼 수 있습니다.
