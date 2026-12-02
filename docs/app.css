@@ -1925,3 +1925,9 @@ html body figure > figcaption { text-align: center !important; }
   .ds-body .svg-fig.pv-fig .svg-box{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 8px}
   .ds-body .svg-fig.pv-fig svg{min-width:600px}
 }
+/* 긴 섹션을 줄여도 좌우 여백은 다른 섹션과 같게 */
+@media (min-width:681px){.ds.page-fragment,.robot-study .page-fragment{padding-left:48px;padding-right:48px}.page-part-count{right:48px}}
+@media (min-width:1001px){
+  .robot-study #opencv-8 .study-pair{max-width:900px;margin-inline:auto}
+  .robot-study #opencv-4 .pv-pose .inline-demo video{max-height:380px}
+}
