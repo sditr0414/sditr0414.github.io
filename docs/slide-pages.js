@@ -94,7 +94,8 @@ function createSlidePages(sheet) {
     const focused = sheet.contains(document.activeElement) ? document.activeElement : null;
     const refocus = () => { if (focused && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true }); };
     // Short landscape phone screens: keep every slide whole and let it scroll naturally instead of cutting it into tiny parts.
-    if (sheet.clientHeight < 470) { sheet.style.removeProperty('--page-zoom'); measure = 1; state.originals.forEach(restore); refocus(); sheet.dispatchEvent(new CustomEvent('detailpageschange', { detail: { article: art } })); return; }
+    // Phones scroll with the finger, so cutting a section into parts only repeats its heading: keep it whole there too.
+    if (sheet.clientHeight < 470 || sheet.clientWidth <= 680) { sheet.style.removeProperty('--page-zoom'); measure = 1; state.originals.forEach(restore); refocus(); sheet.dispatchEvent(new CustomEvent('detailpageschange', { detail: { article: art } })); return; }
     const bar = sheet.querySelector('.sheet-bar').offsetHeight;
     const limit = Math.max(180, sheet.clientHeight - bar - 32);
     const fit = fitZoom(limit, bar);
@@ -152,7 +153,7 @@ function createSlidePages(sheet) {
     const art = event.target.closest('.dv');
     if (!art || art.hidden) return;
     const limit = sheet.clientHeight - sheet.querySelector('.sheet-bar').offsetHeight - 32;
-    if (sheet.clientHeight < 470) return;
+    if (sheet.clientHeight < 470 || sheet.clientWidth <= 680) return;
     if (![...art.querySelectorAll('.ds')].some(sec => height(sec) > limit + 2)) return;
     cancelAnimationFrame(refresh);
     refresh = requestAnimationFrame(() => { refresh = 0; prepare(art, true); });
