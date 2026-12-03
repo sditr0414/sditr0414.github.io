@@ -1933,3 +1933,11 @@ html body figure > figcaption { text-align: center !important; }
 }
 /* 낮은 노트북 화면: 카드를 조금 줄여 한 섹션이 한 쪽에 들어가게 함 (값은 slide-pages.js가 정함) */
 @media (min-width:1001px){.sheet section.ds{zoom:var(--page-zoom,1)}}
+/* 휴대폰: 옆으로 넘겨 보는 그림 안내, 이어지는 쪽의 반복 제목 축소, 작은 링크 누르기 쉽게 */
+@media (max-width:700px){
+  .ds-body .svg-fig.pv-fig figcaption::after{content:" · 옆으로 밀어 보기";font-weight:600;color:var(--navy)}
+}
+@media (max-width:680px){
+  .ds[data-page-origin][id*="-part-"] .ds-head h3{font-size:15px;line-height:1.45;font-weight:600;color:var(--muted)}
+  .ds-body a.text-link{display:inline-block;padding:11px 0}
+}
